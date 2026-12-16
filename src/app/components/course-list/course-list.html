@@ -4,12 +4,14 @@
 
   @switch (state().type) {
     @case ('loading') {
-      <p role="status">Cargando...</p>
+      <p class="feedback" role="status">Cargando...</p>
     }
 
     @case ('error') {
-      <p role="alert">{{ errorMessage() }}</p>
-      <button type="button" (click)="load()">Reintentar</button>
+      <div class="feedback">
+        <p role="alert">{{ errorMessage() }}</p>
+        <button type="button" class="retry" (click)="load()">Reintentar</button>
+      </div>
     }
 
     @case ('ready') {
