@@ -1,44 +1,54 @@
-<h1>Mis avances</h1>
-<p>Consulta tus cursos.</p>
+<main class="page">
+  <h1>Mis avances</h1>
+  <p class="subtitle">Consulta tus cursos.</p>
 
-@switch (state().type) {
-  @case ('loading') {
-    <p role="status">Cargando...</p>
-  }
+  @switch (state().type) {
+    @case ('loading') {
+      <p role="status">Cargando...</p>
+    }
 
-  @case ('error') {
-    <p role="alert">{{ errorMessage() }}</p>
-    <button type="button" (click)="load()">Reintentar</button>
-  }
+    @case ('error') {
+      <p role="alert">{{ errorMessage() }}</p>
+      <button type="button" (click)="load()">Reintentar</button>
+    }
 
-  @case ('ready') {
-    <header>
-      <p>¡Hola!</p>
-      <h2>{{ personName() }}</h2>
-      <p>{{ report()?.email }}</p>
-    </header>
+    @case ('ready') {
+      <header class="profile">
+        <div class="avatar" aria-hidden="true">{{ personInitial() }}</div>
+        <div>
+          <p class="greeting">¡Hola!</p>
+          <h2>{{ personName() }}</h2>
+          <p class="email">{{ report()?.email }}</p>
+        </div>
+      </header>
+
+      <section class="panel">
         <label for="course-search">Buscar curso</label>
-    <input
-      #search
-      id="course-search"
-      type="search"
-      placeholder="Buscar..."
-      [value]="searchTerm()"
-      (input)="searchTerm.set(search.value)"
-    />
-    <app-progress-filter
-      [counts]="statusCounts()"
-      [selected]="selectedFilter()"
-      (filterSelected)="selectFilter($event)"
-    />
-    <ul>
-      @for (course of visibleCourses(); track course.courseId) {
-        <li>
-          <app-course-card [course]="course" />
-        </li>
-      } @empty {
-        <li>No hay elementos para mostrar</li>
-      }
-    </ul>
+        <input
+          #search
+          id="course-search"
+          type="search"
+          placeholder="Buscar..."
+          [value]="searchTerm()"
+          (input)="searchTerm.set(search.value)"
+        />
+
+        <app-progress-filter
+          [counts]="statusCounts()"
+          [selected]="selectedFilter()"
+          (filterSelected)="selectFilter($event)"
+        />
+
+        <ul class="course-list">
+          @for (course of visibleCourses(); track course.courseId) {
+            <li>
+              <app-course-card [course]="course" />
+            </li>
+          } @empty {
+            <li class="empty">No hay elementos para mostrar</li>
+          }
+        </ul>
+      </section>
+    }
   }
-}
+</main>

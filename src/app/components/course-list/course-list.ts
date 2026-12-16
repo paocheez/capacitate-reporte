@@ -43,7 +43,7 @@ export class CourseList implements OnInit {
     const person = this.report()?.people?.[0];
     return person ? `${person.name} ${person.lastName}` : '';
   });
-
+  readonly personInitial = computed(() => this.personName().charAt(0).toUpperCase());
     // Status filter: the visible list and the counters are derived from it.
   readonly selectedFilter = signal<StatusFilter>('all');
 

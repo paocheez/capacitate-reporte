@@ -1,1 +1,27 @@
-/* You can add global styles to this file, and also import other style files */
+// Design tokens, taken from the platform's "Mis avances" screen.
+:root {
+  --color-primary: #015a71;
+  --color-accent: #9cc92e;
+  --color-text: #212529;
+  --color-text-muted: #5a7780;
+  --color-bg: #f7fbfc;
+  --color-band: #f2f8f9;
+  --color-surface: #ffffff;
+  --color-field: #f6f6f6;
+  --color-border: #dfe8eb;
+  --radius: 16px;
+  --shadow: 0 2px 8px rgba(1, 90, 113, 0.08);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Roboto', sans-serif;
+  color: var(--color-text);
+  background: var(--color-bg);
+}
