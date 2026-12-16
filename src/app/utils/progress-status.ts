@@ -1,5 +1,4 @@
-/** Progress status of a course, derived from its progress percentage. */
-export type ProgressStatus = 'not-started' | 'in-progress' | 'completed';
+import { ProgressStatus } from '../models/course-item.model';
 
 export const PROGRESS_STATUS_LABELS: Record<ProgressStatus, string> = {
   'not-started': 'Sin iniciar',

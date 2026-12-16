@@ -1,23 +1,12 @@
 import { Component, DestroyRef, OnInit, computed, inject, signal } from '@angular/core';
-import { Inscription } from '../../models/test-report.model';
 import { validateInscription } from '../../validators/inscription.validator';
 
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
 import { ViewState } from '../../models/view-state.model';
 import { ReportService } from '../../services/report.service';
-import {
-  PROGRESS_STATUS_LABELS,
-  ProgressStatus,
-  getProgressStatus,
-} from '../../utils/progress-status';
-
-export interface CourseItem extends Inscription {
-  labels: string[];
-  status: ProgressStatus;
-}
-
-export type StatusFilter = ProgressStatus | 'all';
+import { PROGRESS_STATUS_LABELS, getProgressStatus } from '../../utils/progress-status';
+import { CourseItem, StatusFilter } from '../../models/course-item.model';
 
 @Component({
   selector: 'app-course-list',
