@@ -26,12 +26,24 @@ describe('validateInscription', () => {
     expect(validateInscription(buildInscription())).toEqual([]);
   });
 
-  it('flags a course without a name', () => {
+  it('flags a course with a blank name', () => {
     const inscription = buildInscription({
       course: { ...validInscription.course, name: '   ' },
     });
 
     expect(validateInscription(inscription)).toEqual(['Sin nombre']);
+  });
+
+  it('flags a course without a name at all as incomplete too', () => {
+    // A missing name breaks two rules: "name required" and "complete data".
+    const inscription = buildInscription({
+      course: { ...validInscription.course, name: undefined as unknown as string },
+    });
+
+    expect(validateInscription(inscription)).toEqual([
+      'Sin nombre',
+      'Datos incompletos',
+    ]);
   });
 
   it('flags a course that has not started (progress 0)', () => {
@@ -40,37 +52,48 @@ describe('validateInscription', () => {
     expect(validateInscription(inscription)).toEqual(['No empezado']);
   });
 
-  it('flags a progress value that is not a number', () => {
-    // The API could send a string even if the interface says number.
+  it('flags a missing progress as incomplete data, not as not started', () => {
+    const inscription = buildInscription({
+      advance: undefined as unknown as number,
+    });
+
+    expect(validateInscription(inscription)).toEqual(['Datos incompletos']);
+  });
+
+  it('flags a progress value that is not a number as incomplete data', () => {
     const inscription = buildInscription({
       advance: '50' as unknown as number,
     });
 
-    expect(validateInscription(inscription)).toEqual(['No empezado']);
+    expect(validateInscription(inscription)).toEqual(['Datos incompletos']);
   });
 
-  it('flags a course without a sector', () => {
+  it('flags a course without a sector (also incomplete data)', () => {
     const inscription = buildInscription({
       course: { name: 'Test course' } as unknown as Course,
     });
 
-    expect(validateInscription(inscription)).toEqual(['Sin sector asignado']);
+    expect(validateInscription(inscription)).toEqual([
+      'Sin sector asignado',
+      'Datos incompletos',
+    ]);
   });
 
-  it('flags an inscription with missing required fields', () => {
+  it('does not require the certificate folio', () => {
     const inscription = buildInscription({ folioCertificate: '' });
 
-    expect(validateInscription(inscription)).toEqual(['Datos incompletos']);
+    expect(validateInscription(inscription)).toEqual([]);
   });
 
   it('reports every rule that fails at the same time', () => {
     const inscription = buildInscription({
       advance: 0,
-      folioCertificate: '',
+      course: { name: 'Test course' } as unknown as Course,
     });
 
     expect(validateInscription(inscription)).toEqual([
       'No empezado',
+      'Sin sector asignado',
       'Datos incompletos',
     ]);
   });

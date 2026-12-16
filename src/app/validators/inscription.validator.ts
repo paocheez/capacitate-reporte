@@ -17,7 +17,9 @@ export interface ValidationRule {
  *  - price > 0     -> progress ("advance") > 0, because the API has no
  *                     price field. This is an assumption: if a real price
  *                     field is confirmed, only this rule needs to change.
- *  - complete data -> required fields of the inscription are present.
+ *  - complete data -> the three data points named by the test (name, price,
+ *                     category) are present. Price maps to "advance", where
+ *                     0 counts as present: only a missing value is incomplete.
  *
  * Records that do not meet a rule are flagged, not hidden.
  */
@@ -30,7 +32,7 @@ export const INSCRIPTION_RULES: ValidationRule[] = [
   {
     id: 'progress-greater-than-zero',
     label: 'No empezado',
-    isValid: (i) => typeof i.advance === 'number' && i.advance > 0,
+    isValid: (i) => typeof i.advance !== 'number' || i.advance > 0,
   },
   {
     id: 'sector-exists',
@@ -44,10 +46,9 @@ export const INSCRIPTION_RULES: ValidationRule[] = [
     id: 'complete-data',
     label: 'Datos incompletos',
     isValid: (i) =>
-      typeof i.courseId === 'number' &&
-      !!i.inscripcionDate &&
-      !!i.folioCertificate &&
-      typeof i.scoreCourse === 'number',
+      !!i.course?.name &&
+      typeof i.advance === 'number' &&
+      !!i.course?.sector,
   },
 ];
 
