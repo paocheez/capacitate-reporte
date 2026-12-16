@@ -1,0 +1,11 @@
+@switch (state().type) {
+  @case ('loading') {
+    <p>Cargando...</p>
+  }
+  @case ('error') {
+    <p>Ocurrió un error.</p>
+  }
+  @case ('ready') {
+    <p>Listo: los datos llegaron.</p>
+  }
+}
