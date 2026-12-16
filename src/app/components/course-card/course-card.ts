@@ -1,4 +1,4 @@
-import { Component, computed, input } from '@angular/core';
+import { Component, computed, signal, input } from '@angular/core';
 
 import { CourseItem } from '../../models/course-item.model';
 import { PROGRESS_STATUS_LABELS } from '../../utils/progress-status';
@@ -24,5 +24,16 @@ export class CourseCard {
   /** Sector color from the API, or a neutral gray when it is missing. */
   readonly sectorColor = computed(
     () => this.course().course.sector?.colorTheme || '#9aa5a9',
+  );
+
+  readonly imageFailed = signal(false);
+
+  readonly showImage = computed(
+    () => !!this.course().course.imageUrl && !this.imageFailed(),
+  );
+
+  /** First letter of the course name, used by the fallback icon. */
+  readonly initial = computed(() =>
+    (this.course().course.name || '?').charAt(0).toUpperCase(),
   );
 }

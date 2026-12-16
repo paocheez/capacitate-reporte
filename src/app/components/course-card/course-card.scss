@@ -84,3 +84,29 @@ h3 {
   .status { background: #e3f4e0; color: #1f6b2a; }
   .bar { background: #43a047; }
 }
+
+.top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.icon {
+  flex: none;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: var(--sector-color);
+}
+
+// Fallback when there is no image: initial on a neutral background,
+// with the sector color only as the border (never behind the text).
+.fallback {
+  display: grid;
+  place-items: center;
+  border: 2px solid var(--sector-color);
+  background: var(--color-band);
+  color: var(--color-primary);
+  font-weight: 500;
+}

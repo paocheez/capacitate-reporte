@@ -2,8 +2,26 @@
   [attr.data-status]="course().status"
   [style.--sector-color]="sectorColor()"
 >
-  <h3>{{ course().course.name || 'Curso sin nombre' }}</h3>
-  <p class="sector">{{ course().course.sector?.name || '—' }}</p>
+  <div class="top">
+    @if (showImage()) {
+      <img
+        class="icon"
+        [src]="course().course.imageUrl"
+        alt=""
+        width="48"
+        height="48"
+        loading="lazy"
+        (error)="imageFailed.set(true)"
+      />
+    } @else {
+      <span class="icon fallback" aria-hidden="true">{{ initial() }}</span>
+    }
+
+    <div>
+      <h3>{{ course().course.name || 'Curso sin nombre' }}</h3>
+      <p class="sector">{{ course().course.sector?.name || '—' }}</p>
+    </div>
+  </div>
   <span class="status">{{ statusLabel() }}</span>
 
   <div
