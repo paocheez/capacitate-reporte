@@ -14,4 +14,15 @@ export class CourseCard {
   readonly course = input.required<CourseItem>();
 
   readonly statusLabel = computed(() => PROGRESS_STATUS_LABELS[this.course().status]);
+
+    /** Progress 0-100, used by the progress bar. */
+  readonly progress = computed(() => {
+    const value = this.course().advance;
+    return Number.isFinite(value) ? Math.min(100, Math.max(0, value)) : 0;
+  });
+
+  /** Sector color from the API, or a neutral gray when it is missing. */
+  readonly sectorColor = computed(
+    () => this.course().course.sector?.colorTheme || '#9aa5a9',
+  );
 }

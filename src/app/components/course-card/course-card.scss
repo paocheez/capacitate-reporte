@@ -1,0 +1,86 @@
+:host {
+  display: block;
+  height: 100%;
+}
+
+article {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  height: 100%;
+  padding: 16px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-top: 4px solid var(--sector-color);
+  border-radius: 12px;
+}
+
+h3 {
+  margin: 0;
+  font-size: 1rem;
+  color: var(--color-primary);
+}
+
+.sector {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--color-text-muted);
+}
+
+.status {
+  align-self: flex-start;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+.progress {
+  height: 8px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--color-border);
+}
+
+.bar {
+  height: 100%;
+  border-radius: inherit;
+}
+
+.meta {
+  margin: 0;
+  font-size: 0.875rem;
+}
+
+.labels {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    padding: 2px 8px;
+    border: 1px dashed var(--color-text-muted);
+    border-radius: 6px;
+    font-size: 0.75rem;
+    color: var(--color-text-muted);
+  }
+}
+
+// Status colors. Each text/background pair keeps a readable contrast.
+[data-status='not-started'] {
+  .status { background: #eef2f3; color: #4a5a60; }
+  .bar { background: #9aa5a9; }
+}
+
+[data-status='in-progress'] {
+  .status { background: #fff3d6; color: #7a4f00; }
+  .bar { background: #f0a500; }
+}
+
+[data-status='completed'] {
+  .status { background: #e3f4e0; color: #1f6b2a; }
+  .bar { background: #43a047; }
+}
