@@ -1,0 +1,10 @@
+{
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist/capacitate-reporte/browser",
+  "rewrites": [
+    {
+      "source": "/old/api/:path*",
+      "destination": "https://besvc.capacitateparaelempleo.org/old/api/:path*"
+    }
+  ]
+}
