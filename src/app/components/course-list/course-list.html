@@ -25,14 +25,7 @@
     <ul>
       @for (course of visibleCourses(); track course.courseId) {
         <li>
-          <h3>{{ course.course.name || 'Curso sin nombre' }}</h3>
-          <p>Sector: {{ course.course.sector?.name || '—' }}</p>
-          <p>Avance: {{ course.advance }}%</p>
-          <p>Calificación: {{ course.scoreCourse }}</p>
-
-          @for (label of course.labels; track label) {
-            <span>{{ label }}</span>
-          }
+          <app-course-card [course]="course" />
         </li>
       } @empty {
         <li>No hay elementos para mostrar</li>

@@ -8,10 +8,11 @@ import { ReportService } from '../../services/report.service';
 import { getProgressStatus } from '../../utils/progress-status';
 import { CourseItem, StatusFilter } from '../../models/course-item.model';
 import { ProgressFilter } from '../progress-filter/progress-filter';
+import { CourseCard } from '../course-card/course-card';
 
 @Component({
   selector: 'app-course-list',
-  imports: [ProgressFilter],
+  imports: [ProgressFilter, CourseCard],
   templateUrl: './course-list.html',
   styleUrl: './course-list.scss',
 })

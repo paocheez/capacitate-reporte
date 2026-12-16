@@ -1,0 +1,11 @@
+<article [attr.data-status]="course().status">
+  <h3>{{ course().course.name || 'Curso sin nombre' }}</h3>
+  <p>Sector: {{ course().course.sector?.name || '—' }}</p>
+  <p>Estado: {{ statusLabel() }}</p>
+  <p>Avance: {{ course().advance }}%</p>
+  <p>Calificación: {{ course().scoreCourse }}</p>
+
+  @for (label of course().labels; track label) {
+    <span>{{ label }}</span>
+  }
+</article>
