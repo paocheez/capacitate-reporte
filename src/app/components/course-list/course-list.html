@@ -19,12 +19,13 @@
         <div class="avatar" aria-hidden="true">{{ personInitial() }}</div>
         <div>
           <p class="greeting">¡Hola!</p>
-          <h2>{{ personName() }}</h2>
+          <p class="name">{{ personName() }}</p>
           <p class="email">{{ report()?.email }}</p>
         </div>
       </header>
 
       <section class="panel">
+        <h2 class="visually-hidden">Tus cursos</h2>
         <label class="visually-hidden" for="course-search">Buscar curso</label>
         <input
           #search
@@ -40,8 +41,10 @@
           [selected]="selectedFilter()"
           (filterSelected)="selectFilter($event)"
         />
+        
+        <p class="visually-hidden" role="status">{{ resultsMessage() }}</p>
 
-        <ul class="course-list">
+        <ul class="course-list" role="list">
           @for (course of visibleCourses(); track course.courseId) {
             <li>
               <app-course-card [course]="course" />

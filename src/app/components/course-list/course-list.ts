@@ -76,6 +76,13 @@ export class CourseList implements OnInit {
     });
   });
 
+  /** Text announced to screen readers whenever the visible list changes. */
+  readonly resultsMessage = computed(() => {
+    const total = this.visibleCourses().length;
+    if (total === 0) return 'No hay cursos que coincidan';
+    return total === 1 ? 'Mostrando 1 curso' : `Mostrando ${total} cursos`;
+  });
+
   selectFilter(filter: StatusFilter): void {
     this.selectedFilter.set(filter);
   }

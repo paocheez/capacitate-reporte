@@ -39,7 +39,7 @@
   </p>
 
   @if (course().labels.length) {
-    <ul class="labels">
+    <ul class="labels" role="list" aria-label="Observaciones">
       @for (label of course().labels; track label) {
         <li>{{ label }}</li>
       }

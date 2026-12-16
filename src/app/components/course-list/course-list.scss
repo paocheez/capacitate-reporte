@@ -27,9 +27,10 @@ h1 {
   background: var(--color-band);
   border-radius: var(--radius);
 
-  h2 {
+  .name {
     margin: 0;
     color: var(--color-primary);
+    font-size: 1.5rem;
     font-style: italic;
     font-weight: 500;
   }
@@ -52,7 +53,7 @@ h1 {
   height: 72px;
   border-radius: 50%;
   background: var(--color-accent);
-  color: var(--color-surface);
+  color: var(--color-primary);
   font-size: 2rem;
   font-weight: 500;
 }
@@ -104,6 +105,11 @@ input[type='search'] {
   &:focus-visible {
     outline: 3px solid var(--color-primary);
     outline-offset: 2px;
+  }
+    
+  &::placeholder {
+    color: #5f6b70;
+    opacity: 1;
   }
 }
 
