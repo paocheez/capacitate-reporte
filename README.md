@@ -9,14 +9,15 @@ Aplicación en Angular 20 que consume el endpoint `TestReport` de Capacítate pa
 ## Contenido
 
 1. [Qué hace](#qué-hace)
-2. [Cómo se realizó el proyecto](#cómo-se-realizó-el-proyecto)
-3. [Estructura del proyecto](#estructura-del-proyecto)
-4. [Decisiones técnicas](#decisiones-técnicas)
-5. [Interpretación de los datos y reglas de validación](#interpretación-de-los-datos-y-reglas-de-validación)
-6. [CORS, proxy y despliegue](#cors-proxy-y-despliegue)
-7. [Accesibilidad](#accesibilidad)
-8. [Inconsistencias vistas en los datos](#inconsistencias-vistas-en-los-datos)
-9. [Áreas de mejora](#áreas-de-mejora)
+2. [Requisitos y pasos de ejecución](#requisitos-y-pasos-de-ejecución)
+3. [Cómo se realizó el proyecto](#cómo-se-realizó-el-proyecto)
+4. [Estructura del proyecto](#estructura-del-proyecto)
+5. [Decisiones técnicas](#decisiones-técnicas)
+6. [Interpretación de los datos y reglas de validación](#interpretación-de-los-datos-y-reglas-de-validación)
+7. [CORS, proxy y despliegue](#cors-proxy-y-despliegue)
+8. [Accesibilidad](#accesibilidad)
+9. [Inconsistencias vistas en los datos](#inconsistencias-vistas-en-los-datos)
+10. [Áreas de mejora](#áreas-de-mejora)
 
 ---
 
@@ -30,6 +31,42 @@ Aplicación en Angular 20 que consume el endpoint `TestReport` de Capacítate pa
 - **Validación** de cada inscripción: los registros con observaciones se muestran siempre, marcados con una etiqueta; nunca se ocultan en silencio.
 - Estado vacío ("No hay elementos para mostrar") cuando ningún curso coincide.
 - Apariencia cercana a la pantalla "Mis avances" de la plataforma (colores y tipografía tomados de ella). No se usan sus logotipos ni recursos de marca.
+
+## Requisitos y pasos de ejecución
+
+**Requisitos**
+
+- Node.js 20.19 o superior (se desarrolló con Node 26) y npm.
+- Angular CLI 20: no hace falta instalarlo de forma global, el proyecto lo incluye como dependencia.
+
+**Instalación y ejecución**
+
+```bash
+git clone https://github.com/paocheez/capacitate-reporte.git
+cd capacitate-reporte
+npm install
+npm start
+```
+
+Después abre http://localhost:4200.
+
+> **Usa `npm start` y no `ng serve` a secas.** El script incluye el proxy de desarrollo que evita el bloqueo por CORS (ver [CORS, proxy y despliegue](#cors-proxy-y-despliegue)).
+
+**Pruebas**
+
+```bash
+npm test -- --watch=false
+```
+
+Son 19 pruebas unitarias (Jasmine y Karma): el servicio HTTP, el validador, la clasificación del avance y la creación de la aplicación.
+
+**Compilación de producción**
+
+```bash
+npm run build
+```
+
+El resultado queda en `dist/capacitate-reporte/browser`.
 
 ## Cómo se realizó el proyecto
 
