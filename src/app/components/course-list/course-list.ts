@@ -6,11 +6,18 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
 import { ViewState } from '../../models/view-state.model';
 import { ReportService } from '../../services/report.service';
+import {
+  PROGRESS_STATUS_LABELS,
+  ProgressStatus,
+  getProgressStatus,
+} from '../../utils/progress-status';
 
-// An inscription plus the labels returned by the validator.
 export interface CourseItem extends Inscription {
   labels: string[];
+  status: ProgressStatus;
 }
+
+export type StatusFilter = ProgressStatus | 'all';
 
 @Component({
   selector: 'app-course-list',
@@ -37,12 +44,49 @@ export class CourseList implements OnInit {
     (this.report()?.inscriptions ?? []).map((inscription) => ({
       ...inscription,
       labels: validateInscription(inscription),
+      status: getProgressStatus(inscription.advance),
     })),
   );
   readonly personName = computed(() => {
     const person = this.report()?.people?.[0];
     return person ? `${person.name} ${person.lastName}` : '';
   });
+
+    // Status filter: the visible list and the counters are derived from it.
+  readonly selectedFilter = signal<StatusFilter>('all');
+
+  readonly statusFilters: { value: StatusFilter; label: string }[] = [
+    { value: 'all', label: 'Todos' },
+    { value: 'not-started', label: PROGRESS_STATUS_LABELS['not-started'] },
+    { value: 'in-progress', label: PROGRESS_STATUS_LABELS['in-progress'] },
+    { value: 'completed', label: PROGRESS_STATUS_LABELS['completed'] },
+  ];
+
+  // Counters are computed on the full list, so they do not change with the filter. 
+  readonly statusCounts = computed(() => {
+    const counts: Record<StatusFilter, number> = {
+      all: 0,
+      'not-started': 0,
+      'in-progress': 0,
+      completed: 0,
+    };
+    for (const course of this.courses()) {
+      counts.all++;
+      counts[course.status]++;
+    }
+    return counts;
+  });
+
+  readonly visibleCourses = computed(() => {
+    const selected = this.selectedFilter();
+    return selected === 'all'
+      ? this.courses()
+      : this.courses().filter((course) => course.status === selected);
+  });
+
+  selectFilter(filter: StatusFilter): void {
+    this.selectedFilter.set(filter);
+  }
 
   ngOnInit(): void {
     this.load();
