@@ -5,12 +5,13 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
 import { ViewState } from '../../models/view-state.model';
 import { ReportService } from '../../services/report.service';
-import { PROGRESS_STATUS_LABELS, getProgressStatus } from '../../utils/progress-status';
+import { getProgressStatus } from '../../utils/progress-status';
 import { CourseItem, StatusFilter } from '../../models/course-item.model';
+import { ProgressFilter } from '../progress-filter/progress-filter';
 
 @Component({
   selector: 'app-course-list',
-  imports: [],
+  imports: [ProgressFilter],
   templateUrl: './course-list.html',
   styleUrl: './course-list.scss',
 })
@@ -43,13 +44,6 @@ export class CourseList implements OnInit {
 
     // Status filter: the visible list and the counters are derived from it.
   readonly selectedFilter = signal<StatusFilter>('all');
-
-  readonly statusFilters: { value: StatusFilter; label: string }[] = [
-    { value: 'all', label: 'Todos' },
-    { value: 'not-started', label: PROGRESS_STATUS_LABELS['not-started'] },
-    { value: 'in-progress', label: PROGRESS_STATUS_LABELS['in-progress'] },
-    { value: 'completed', label: PROGRESS_STATUS_LABELS['completed'] },
-  ];
 
   // Counters are computed on the full list, so they do not change with the filter. 
   readonly statusCounts = computed(() => {

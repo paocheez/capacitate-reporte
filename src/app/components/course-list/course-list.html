@@ -17,9 +17,13 @@
       <h2>{{ personName() }}</h2>
       <p>{{ report()?.email }}</p>
     </header>
-
+    <app-progress-filter
+      [counts]="statusCounts()"
+      [selected]="selectedFilter()"
+      (filterSelected)="selectFilter($event)"
+    />
     <ul>
-      @for (course of courses(); track course.courseId) {
+      @for (course of visibleCourses(); track course.courseId) {
         <li>
           <h3>{{ course.course.name || 'Curso sin nombre' }}</h3>
           <p>Sector: {{ course.course.sector?.name || '—' }}</p>
