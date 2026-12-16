@@ -1,11 +1,38 @@
+<h1>Mis avances</h1>
+<p>Consulta tus cursos.</p>
+
 @switch (state().type) {
   @case ('loading') {
-    <p>Cargando...</p>
+    <p role="status">Cargando...</p>
   }
+
   @case ('error') {
-    <p>Ocurrió un error.</p>
+    <p role="alert">{{ errorMessage() }}</p>
+    <button type="button" (click)="load()">Reintentar</button>
   }
+
   @case ('ready') {
-    <p>Listo: los datos llegaron.</p>
+    <header>
+      <p>¡Hola!</p>
+      <h2>{{ personName() }}</h2>
+      <p>{{ report()?.email }}</p>
+    </header>
+
+    <ul>
+      @for (course of courses(); track course.courseId) {
+        <li>
+          <h3>{{ course.course.name || 'Curso sin nombre' }}</h3>
+          <p>Sector: {{ course.course.sector?.name || '—' }}</p>
+          <p>Avance: {{ course.advance }}%</p>
+          <p>Calificación: {{ course.scoreCourse }}</p>
+
+          @for (label of course.labels; track label) {
+            <span>{{ label }}</span>
+          }
+        </li>
+      } @empty {
+        <li>No hay elementos para mostrar</li>
+      }
+    </ul>
   }
 }

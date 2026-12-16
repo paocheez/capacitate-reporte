@@ -13,7 +13,7 @@ export interface Sector {
 export interface Course {
   name: string;
   imageUrl?: string;
-  sector: Sector;
+  sector?: Sector;
 }
 
 /** One enrollment of the person in a course. */
