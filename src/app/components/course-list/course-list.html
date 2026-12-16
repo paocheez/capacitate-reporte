@@ -17,6 +17,15 @@
       <h2>{{ personName() }}</h2>
       <p>{{ report()?.email }}</p>
     </header>
+        <label for="course-search">Buscar curso</label>
+    <input
+      #search
+      id="course-search"
+      type="search"
+      placeholder="Buscar..."
+      [value]="searchTerm()"
+      (input)="searchTerm.set(search.value)"
+    />
     <app-progress-filter
       [counts]="statusCounts()"
       [selected]="selectedFilter()"

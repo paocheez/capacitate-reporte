@@ -9,6 +9,7 @@ import { getProgressStatus } from '../../utils/progress-status';
 import { CourseItem, StatusFilter } from '../../models/course-item.model';
 import { ProgressFilter } from '../progress-filter/progress-filter';
 import { CourseCard } from '../course-card/course-card';
+import { normalizeText } from '../../utils/text';
 
 @Component({
   selector: 'app-course-list',
@@ -46,6 +47,8 @@ export class CourseList implements OnInit {
     // Status filter: the visible list and the counters are derived from it.
   readonly selectedFilter = signal<StatusFilter>('all');
 
+  readonly searchTerm = signal('');
+
   // Counters are computed on the full list, so they do not change with the filter. 
   readonly statusCounts = computed(() => {
     const counts: Record<StatusFilter, number> = {
@@ -63,9 +66,14 @@ export class CourseList implements OnInit {
 
   readonly visibleCourses = computed(() => {
     const selected = this.selectedFilter();
-    return selected === 'all'
-      ? this.courses()
-      : this.courses().filter((course) => course.status === selected);
+    const term = normalizeText(this.searchTerm());
+
+    return this.courses().filter((course) => {
+      const matchesStatus = selected === 'all' || course.status === selected;
+      const searchable = `${course.course.name ?? ''} ${course.course.sector?.name ?? ''}`;
+      const matchesSearch = !term || normalizeText(searchable).includes(term);
+      return matchesStatus && matchesSearch;
+    });
   });
 
   selectFilter(filter: StatusFilter): void {
